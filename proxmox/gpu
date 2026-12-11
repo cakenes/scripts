@@ -1,0 +1,11 @@
+Disable
+        - add # to /etc/modprobe.d/vfio.conf
+        - update-initramfs -u -k all
+        - reboot
+        lspci -nnk | grep -A2 10de:
+        - should say nvidia or noveau
+
+Enable
+        - remove # from /etc/modprobe.d/vfio.conf
+        - update-initramfs -u -k all
+        - reboot
