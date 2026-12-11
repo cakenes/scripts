@@ -1,3 +1,13 @@
 iptables
 tee
 private/
+
+# local only, not published
+backup.sh
+names/
+buy.sh
+key-repeater.sh
+japandict-lookup.sh
+poe-autoclick.sh
+poe-spam.sh
+resize.sh
