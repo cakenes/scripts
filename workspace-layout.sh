@@ -9,13 +9,16 @@
 #   3 screens: 9 | 8 | 1-7
 #   2 screens: 9 | 1-8
 #   1 screen:  1-9
+#
+# noctalia's bar is shown only on the last (rightmost) screen.
 
 if [ "$1" != child ]; then
   # stop an older instance, then detach into our own process group
   pgrep -f "workspace-layout.sh child" | grep -vx "$$" | xargs -r kill 2>/dev/null
   exec setsid "$0" child
 fi
-trap 'kill 0' EXIT TERM INT
+# clear the trap before killing the group, or "kill 0" re-triggers it forever
+trap 'trap - EXIT TERM INT; kill 0' EXIT TERM INT
 
 LOG=${XDG_RUNTIME_DIR:-/tmp}/workspace-layout.log
 log() { echo "$(date +%T) $*" >> "$LOG"; }
@@ -95,7 +98,28 @@ place_new_workspace() {
   fi
 }
 
-apply_all() { place_outputs; place_workspaces; }
+# noctalia's bar only on the rightmost screen. noctalia creates a screen's bar
+# a moment after the screen appears, so retry briefly until every bar exists.
+place_bar() {
+  load_outputs
+  local n=${#OUTS[@]} i try ok
+  [ "$n" -eq 0 ] && return
+  for try in 1 2 3 4 5; do
+    ok=1
+    for i in "${!OUTS[@]}"; do
+      if [ "$i" -eq $((n - 1)) ]; then
+        noctalia msg bar-show main "${OUTS[$i]}" >/dev/null 2>&1 || ok=0
+      else
+        noctalia msg bar-hide main "${OUTS[$i]}" >/dev/null 2>&1 || ok=0
+      fi
+    done
+    [ "$ok" = 1 ] && { log "bar on ${OUTS[$((n - 1))]}"; return; }
+    sleep 1
+  done
+  log "bar placement incomplete (noctalia not ready?)"
+}
+
+apply_all() { place_outputs; place_workspaces; place_bar; }
 
 apply_all
 
