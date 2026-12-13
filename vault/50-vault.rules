@@ -1,9 +1,17 @@
-// Let user ${USER} lock/unlock the gocryptfs vault mounts without a password.
+// Let user ${USER} lock/unlock the vault mounts (listed by vault-folders) without a password.
 polkit.addRule(function(action, subject) {
-    if (action.id == "org.freedesktop.systemd1.manage-units" &&
-        subject.user == "${USER}" &&
-        ["mnt-vault.mount", "${DOCS_UNIT}"].indexOf(action.lookup("unit")) >= 0 &&
-        ["start", "stop"].indexOf(action.lookup("verb")) >= 0) {
-        return polkit.Result.YES;
+    if (action.id != "org.freedesktop.systemd1.manage-units" ||
+        subject.user != "${USER}" ||
+        ["start", "stop"].indexOf(action.lookup("verb")) < 0) {
+        return polkit.Result.NOT_HANDLED;
     }
+    try {
+        var units = polkit.spawn(["/usr/local/bin/vault-folders", "--units"]).split("\n");
+        if (units.indexOf(action.lookup("unit")) >= 0) {
+            return polkit.Result.YES;
+        }
+    } catch (e) {
+        polkit.log("vault rule: " + e);
+    }
+    return polkit.Result.NOT_HANDLED;
 });

@@ -17,7 +17,7 @@ sudo mkdir /mnt/vault && sudo chown $USER: /mnt/vault
 sudo install -m 755 vault-askpass.sh /usr/local/bin/vault-askpass
 sudo install -m 755 vault-unlock.sh  /usr/local/bin/vault-unlock
 sudo install -m 755 vault-lock.sh    /usr/local/bin/vault-lock
-export DOCS_UNIT=$(systemd-escape -p --suffix=mount ~/documents)
+sudo install -m 755 vault-folders.sh /usr/local/bin/vault-folders
 envsubst < 50-vault.rules | sudo tee /etc/polkit-1/rules.d/50-vault.rules >/dev/null
 install -m 644 *.desktop ~/.local/share/applications/
 
@@ -38,5 +38,7 @@ Delete `~/documents.old` once it works.
 * lock: `vault-lock` (close anything using the folder first)
 
 ### adding a folder
-Do step 3 for it, add a line to `fstab`, and add its mount unit to
-`vault-lock.sh` and `50-vault.rules`.
+Do step 3 for it, add a bind line to `/etc/fstab` like the `documents` one, then:
+```shell
+sudo systemctl daemon-reload && sudo systemctl start "$(systemd-escape -p --suffix=automount /path/to/folder)"
+```
