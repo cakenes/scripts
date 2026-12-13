@@ -1,2 +1,1 @@
-/dev/mapper/vault      /mnt/vault          ext4  noauto,discard,x-systemd.requires=vault-open.service  0 0
-/mnt/vault/documents   ${HOME}/documents   none  bind,noauto,x-systemd.automount,x-systemd.requires-mounts-for=/mnt/vault  0 0
+/dev/mapper/vault  ${HOME}/vault  ext4  noauto,discard,x-systemd.automount,x-systemd.requires=vault-open.service  0 0

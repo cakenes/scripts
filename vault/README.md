@@ -1,6 +1,6 @@
 # Vault
 
-Encrypted folders in a LUKS image.
+Encrypted LUKS image mounted at `~/vault`, unlocked on first access.
 
 ### dependencies
 ```shell
@@ -14,12 +14,11 @@ truncate -s 1T ~/.vault.img
 sudo cryptsetup luksFormat ~/.vault.img
 sudo cryptsetup open --allow-discards ~/.vault.img vault
 sudo mkfs.ext4 -L vault /dev/mapper/vault
-sudo mkdir -p /mnt/vault && sudo mount /dev/mapper/vault /mnt/vault && sudo chown $USER: /mnt/vault
+mkdir -p ~/vault && sudo mount /dev/mapper/vault ~/vault && sudo chown $USER: ~/vault
 
-# 2. move folder into the vault
-rsync -aHAX ~/documents/ /mnt/vault/documents/
-mv ~/documents ~/documents.old && mkdir ~/documents
-sudo umount /mnt/vault && sudo cryptsetup close vault
+# 2. (optional) move files into the vault
+rsync -aHAX ~/documents/ ~/vault/documents/
+sudo umount ~/vault && sudo cryptsetup close vault
 
 # 3. install
 sudo install -m 755 vault-askpass.sh /usr/local/bin/vault-askpass
@@ -34,11 +33,15 @@ install -m 644 *.desktop ~/.local/share/applications/
 envsubst < fstab | sudo tee -a /etc/fstab
 sudo systemctl daemon-reload && vault-unlock
 ```
-Delete `~/documents.old` once it works.
+Delete the originals of anything you moved in step 2 once it works.
 
 ### usage
 * `vault-unlock` / `vault-lock`
-* after boot, opening `~/documents` also unlocks
+* after boot, opening `~/vault` also unlocks
 
-### adding a folder
-Do step 2 with the vault unlocked (skip its last line), add a bind line to `/etc/fstab`, run `sudo systemctl daemon-reload`.
+### exposing a vault folder elsewhere
+Add a bind line to `/etc/fstab`, then run `sudo systemctl daemon-reload`:
+```
+${HOME}/vault/documents  ${HOME}/documents  none  bind,noauto,x-systemd.automount,x-systemd.requires-mounts-for=${HOME}/vault  0 0
+```
+`vault-lock` and `vault-unlock` pick it up automatically.
