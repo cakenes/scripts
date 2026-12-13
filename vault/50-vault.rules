@@ -1,4 +1,4 @@
-// Let user ${USER} lock/unlock the vault mounts (listed by vault-folders) without a password.
+// Allow ${USER} to start/stop vault units without a password.
 polkit.addRule(function(action, subject) {
     if (action.id != "org.freedesktop.systemd1.manage-units" ||
         subject.user != "${USER}" ||
@@ -6,7 +6,8 @@ polkit.addRule(function(action, subject) {
         return polkit.Result.NOT_HANDLED;
     }
     try {
-        var units = polkit.spawn(["/usr/local/bin/vault-folders", "--units"]).split("\n");
+        var units = polkit.spawn(["/usr/local/bin/vault-folders", "--units"]).split("\n")
+            .concat(polkit.spawn(["/usr/local/bin/vault-folders", "--automounts"]).split("\n"));
         if (units.indexOf(action.lookup("unit")) >= 0) {
             return polkit.Result.YES;
         }

@@ -1,6 +1,5 @@
 #!/bin/sh
-# Asks for the vault password in the user's Wayland session (called by gocryptfs as root).
-# Runs as root, so take the user of the active graphical session.
+# Vault password prompt, run by gocryptfs as root.
 SESSION=$(loginctl show-seat seat0 -p ActiveSession --value)
 USER_NAME=$(loginctl show-session "$SESSION" -p Name --value)
 USER_ID=$(id -u "$USER_NAME")
