@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Vault Lock
+Comment=Lock the encrypted vault
+Exec=/usr/local/bin/vault-lock
+Icon=changes-prevent
+Terminal=false
+Categories=Utility;Security;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Vault Unlock
+Comment=Unlock the encrypted vault
+Exec=/usr/local/bin/vault-unlock
+Icon=changes-allow
+Terminal=false
+Categories=Utility;Security;
