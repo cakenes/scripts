@@ -5,7 +5,8 @@ folders=$(awk '$1 !~ /^#/ && $1 ~ "^/mnt/vault/" && $4 ~ /bind/ { print $2 }' /e
 case "$1" in
   --units)
     for f in $folders; do systemd-escape -p --suffix=mount "$f"; done
-    echo mnt-vault.mount ;;
+    echo mnt-vault.mount
+    echo vault-open.service ;;
   --automounts)
     for f in $folders; do systemd-escape -p --suffix=automount "$f"; done ;;
   *)

@@ -1,0 +1,9 @@
+[Unit]
+Description=Open the LUKS vault
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=120
+ExecStart=/bin/sh -c '/usr/local/bin/vault-askpass | cryptsetup open --allow-discards ${HOME}/.vault.img vault'
+ExecStop=/usr/bin/cryptsetup close vault
