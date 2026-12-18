@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/gufo-lxc/gufo-lxc-start.sh",
+            "timeout": 300,
+            "statusMessage": "Waking gufo on desktop…"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "logout|prompt_input_exit|bypass_permissions_disabled|other",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/gufo-lxc/gufo-lxc-stop.sh",
+            "timeout": 30,
+            "statusMessage": "Stopping gufo…"
+          }
+        ]
+      }
+    ]
+  }
+}
