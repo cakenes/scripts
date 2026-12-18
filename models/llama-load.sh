@@ -2,13 +2,13 @@
 set -euo pipefail
 
 MODEL="unsloth/Qwen4-35B-A3B-GGUF"
-BASE="http://127.0.0.1:8889"
+BASE="http://127.0.0.1:8888"
 KEY_FILE="$HOME/.config/llama-server/api-key"
 DEADLINE=300
 
-# Both engines bind 127.0.0.1:8889, so free the port first.
+# Both engines bind 127.0.0.1:8888, so free the port first.
 if systemctl --user is-active --quiet gufo.service; then
-  echo "stopping gufo to free port 8889"
+  echo "stopping gufo to free port 8888"
   systemctl --user stop gufo.service
 fi
 

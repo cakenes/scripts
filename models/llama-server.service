@@ -10,7 +10,7 @@ WorkingDirectory=%h
 Environment=LLAMA_ARG_LAZY_MODE=on
 ExecStart=%h/.unsloth/llama.cpp/llama-server \
   --models-preset %h/.config/llama-server/models.ini \
-  --host 127.0.0.1 --port 8889 \
+  --host 127.0.0.1 --port 8888 \
   --api-key-file %E/llama-server/api-key \
   --metrics
 Restart=on-failure

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE="http://127.0.0.1:8889"
+BASE="http://127.0.0.1:8888"
 DEADLINE=300
 
-# Both engines bind 127.0.0.1:8889, so free the port first.
+# Both engines bind 127.0.0.1:8888, so free the port first.
 if systemctl --user is-active --quiet llama-server.service; then
-  echo "stopping llama-server to free port 8889"
+  echo "stopping llama-server to free port 8888"
   systemctl --user stop llama-server.service
 fi
 
