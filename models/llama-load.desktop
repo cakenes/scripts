@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Load Llama
+Comment=Start llama-server and load the model
+Exec=/home/used/.config/scripts/models/llama-load.sh
+Icon=harddisk
+Terminal=false
+StartupNotify=true
+Categories=Utility;

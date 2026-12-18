@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Unload LLM
+Comment=Stop gufo and llama-server
+Exec=/home/used/.config/scripts/models/llm-unload.sh
+Icon=memory
+Terminal=false
+StartupNotify=true
+Categories=Utility;
