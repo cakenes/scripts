@@ -1,0 +1,10 @@
+[Unit]
+Description=Re-apply Philips DP link fix after DPMS wake
+
+[Service]
+ExecStart=/usr/local/bin/philips-dpms-wake.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
