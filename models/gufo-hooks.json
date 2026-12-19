@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/used/.config/scripts/models/gufo-load.sh",
+            "timeout": 330,
+            "statusMessage": "Waking gufo…"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "logout|prompt_input_exit|bypass_permissions_disabled|other",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/used/.config/scripts/models/gufo-session-stop.sh",
+            "timeout": 30,
+            "statusMessage": "Stopping gufo…"
+          }
+        ]
+      }
+    ]
+  }
+}

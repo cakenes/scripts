@@ -2,11 +2,12 @@
 set -euo pipefail
 
 DESKTOP="${GUFO_DESKTOP:-used@192.168.2.10}"
+PORT="${GUFO_SSH_PORT:-22}"
 HOST="${DESKTOP#*@}"
 URL="http://${HOST}:8888/health"
 DEADLINE=280
 
-ssh -o BatchMode=yes -o ConnectTimeout=10 "$DESKTOP" \
+ssh -p "$PORT" -o BatchMode=yes -o ConnectTimeout=10 "$DESKTOP" \
   'XDG_RUNTIME_DIR=/run/user/1000 systemctl --user start gufo.service'
 
 code=""
