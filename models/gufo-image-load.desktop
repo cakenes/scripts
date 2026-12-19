@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Load Image
+Comment=Start gufo image server (Qwen-Image 2.1 Turbo)
+Exec=/home/used/.config/scripts/models/gufo-image-load.sh
+Icon=harddisk
+Terminal=false
+StartupNotify=true
+Categories=Utility;

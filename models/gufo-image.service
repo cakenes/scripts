@@ -1,0 +1,15 @@
+[Unit]
+Description=gufo image (Qwen-Image-2.1-Turbo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+LimitMEMLOCK=infinity
+ExecStart=/usr/bin/gufo serve image --host 0.0.0.0 --port 8889 -m %h/.local/share/gufo/models/qwen-image-2.1-turbo --served-model-name qwen-image-2.1-turbo
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -3,7 +3,7 @@ Version=1.0
 Type=Application
 Name=Qwen Code
 Comment=Open the Qwen Code web UI
-Exec=chromium --new-window --app=http://127.0.0.1:4170/
+Exec=/home/used/.config/scripts/models/qwen-code.sh
 Icon=applications-development
 Terminal=false
 StartupNotify=true

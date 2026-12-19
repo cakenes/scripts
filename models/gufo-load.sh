@@ -10,6 +10,12 @@ if systemctl --user is-active --quiet llama-server.service; then
   systemctl --user stop llama-server.service
 fi
 
+# The image model holds RAM the LLM needs.
+if systemctl --user is-active --quiet gufo-image.service; then
+  echo "stopping gufo-image to free memory"
+  systemctl --user stop gufo-image.service
+fi
+
 echo "starting gufo"
 systemctl --user start gufo.service
 
