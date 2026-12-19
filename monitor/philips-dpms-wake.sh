@@ -11,7 +11,7 @@ while :; do
 		break
 	done
 	if [ "$state" = On ] && [ -n "$prev" ] && [ "$prev" != On ]; then
-		/usr/local/bin/philips-hbr2.sh
+		/usr/local/bin/philips-hbr2
 	fi
 	prev=$state
 	sleep 1

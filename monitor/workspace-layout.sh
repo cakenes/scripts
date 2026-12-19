@@ -119,7 +119,7 @@ place_bar() {
   log "bar placement incomplete (noctalia not ready?)"
 }
 
-apply_all() { place_outputs; place_workspaces; place_bar; }
+apply_all() { /usr/local/bin/philips-hbr2 >/dev/null 2>&1; place_outputs; place_workspaces; place_bar; }
 
 apply_all
 
