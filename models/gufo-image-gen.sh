@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# usage: gufo-image-gen.sh <prompt> [outfile]
+# usage: gufo-image-gen.sh <prompt> [outfile] [size]
 
-PROMPT="${1:?usage: gufo-image-gen.sh <prompt> [outfile]}"
+PROMPT="${1:?usage: gufo-image-gen.sh <prompt> [outfile] [size]}"
 OUT="${2:-$PWD/image-$(date +%Y%m%d-%H%M%S).png}"
+SIZE="${3:-}"
 IMG_BASE="http://127.0.0.1:8889"
 LLM_BASE="http://127.0.0.1:8888"
 MODEL="qwen-image-2.1-turbo"
@@ -50,7 +51,8 @@ wait_health "$IMG_BASE"
 echo "generating image"
 resp="$(curl -s --max-time 600 -X POST "$IMG_BASE/v1/images/generations" \
   -H 'Content-Type: application/json' \
-  -d "$(jq -n --arg m "$MODEL" --arg p "$PROMPT" '{model: $m, prompt: $p, n: 1, response_format: "b64_json"}')")"
+  -d "$(jq -n --arg m "$MODEL" --arg p "$PROMPT" --arg s "$SIZE" \
+    '{model: $m, prompt: $p, n: 1, response_format: "b64_json"} + (if $s != "" then {size: $s} else {} end)')")"
 
 b64="$(jq -r '.data[0].b64_json // empty' <<<"$resp")"
 if [ -n "$b64" ]; then
