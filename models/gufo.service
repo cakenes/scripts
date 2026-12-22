@@ -1,5 +1,5 @@
 [Unit]
-Description=gufo (Qwen4-35B-A3B UD-Q4_K_XL)
+Description=gufo (LuceQwen4-35B-Fast UD-Q4_K_XL)
 After=network-online.target
 Wants=network-online.target
 
@@ -8,8 +8,8 @@ Type=simple
 WorkingDirectory=%h
 LimitMEMLOCK=infinity
 ExecStart=/usr/bin/gufo serve --host 0.0.0.0 --port 8888 llm \
-  --model %h/models/Qwen4-35B-A3B-GGUF/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
-  --served-model-name unsloth/Qwen4-35B-A3B-GGUF \
+  --model %h/models/LuceQwen4-35B-Fast-GGUF/UD-Q4_K_XL/LuceQwen4-35B-Fast-UD-Q4_K_XL-00001-of-00002.gguf \
+  --served-model-name Lucebox/LuceQwen4-35B-Fast-GGUF \
   --speculative mtp \
   --context 524288 \
   --cache-disk %h/.cache/gufo
